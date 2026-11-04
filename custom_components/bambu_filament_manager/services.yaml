@@ -1,0 +1,160 @@
+create_roll:
+  name: Create roll
+  description: Create a filament roll and optionally assign it to an AMS slot.
+  fields:
+    config_entry_id:
+      name: Manager
+      required: true
+      selector:
+        config_entry:
+          integration: bambu_filament_manager
+    material:
+      name: Material
+      required: true
+      selector:
+        text:
+    manufacturer:
+      name: Manufacturer
+      selector:
+        text:
+    color:
+      name: Color
+      selector:
+        text:
+    color_hex:
+      name: Display color
+      default: "#808080"
+      selector:
+        text:
+    initial_weight:
+      name: Initial weight
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 10000
+          unit_of_measurement: g
+    slot:
+      name: AMS slot
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: box
+
+update_roll:
+  name: Update roll
+  description: Change the stored properties of a filament roll.
+  fields:
+    config_entry_id:
+      name: Manager
+      required: true
+      selector:
+        config_entry:
+          integration: bambu_filament_manager
+    roll_id:
+      name: Roll ID
+      required: true
+      selector:
+        text:
+    material:
+      name: Material
+      selector:
+        text:
+    manufacturer:
+      name: Manufacturer
+      selector:
+        text:
+    color:
+      name: Color
+      selector:
+        text:
+    color_hex:
+      name: Display color
+      selector:
+        text:
+    initial_weight:
+      name: Initial weight
+      selector:
+        number:
+          min: 1
+          max: 10000
+          unit_of_measurement: g
+    remaining_weight:
+      name: Remaining weight
+      selector:
+        number:
+          min: 0
+          max: 10000
+          unit_of_measurement: g
+
+delete_roll:
+  name: Delete roll
+  description: Delete a roll and remove its AMS assignment.
+  fields:
+    config_entry_id:
+      name: Manager
+      required: true
+      selector:
+        config_entry:
+          integration: bambu_filament_manager
+    roll_id:
+      name: Roll ID
+      required: true
+      selector:
+        text:
+
+assign_slot:
+  name: Assign AMS slot
+  description: Assign a stored roll to an AMS slot or clear the slot.
+  fields:
+    config_entry_id:
+      name: Manager
+      required: true
+      selector:
+        config_entry:
+          integration: bambu_filament_manager
+    slot:
+      name: AMS slot
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: box
+    roll_id:
+      name: Roll ID
+      selector:
+        text:
+
+adjust_weight:
+  name: Adjust remaining weight
+  description: Set the remaining weight or apply a signed correction.
+  fields:
+    config_entry_id:
+      name: Manager
+      required: true
+      selector:
+        config_entry:
+          integration: bambu_filament_manager
+    roll_id:
+      name: Roll ID
+      required: true
+      selector:
+        text:
+    remaining_weight:
+      name: Remaining weight
+      selector:
+        number:
+          min: 0
+          max: 10000
+          unit_of_measurement: g
+    delta:
+      name: Correction
+      description: A positive or negative number of grams added to the current value.
+      selector:
+        number:
+          min: -10000
+          max: 10000
+          unit_of_measurement: g
+          mode: box

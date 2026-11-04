@@ -1,0 +1,12 @@
+{
+  "domain": "bambu_filament_manager",
+  "name": "Bambu Filament Manager",
+  "codeowners": ["@alex1255"],
+  "config_flow": true,
+  "dependencies": ["http", "websocket_api"],
+  "documentation": "https://github.com/alex1255/bambu-filament-manager",
+  "integration_type": "helper",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/alex1255/bambu-filament-manager/issues",
+  "version": "0.1.0"
+}

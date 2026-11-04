@@ -1,0 +1,44 @@
+{
+  "title": "Bambu Filament Manager",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Filamentverwaltung einrichten",
+        "description": "Wähle die Sensoren der Bambu-Lab-Integration für den Druckstatus und den Filamentverbrauch je AMS-Slot aus.",
+        "data": {
+          "name": "Name",
+          "print_status_entity": "Druckstatus-Sensor",
+          "print_weight_entity": "Druckgewicht-Sensor",
+          "finished_state": "Status für abgeschlossenen Druck",
+          "slot_count": "Anzahl der AMS-Slots",
+          "weight_attribute_prefix": "Präfix der Gewichtsattribute"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Dieser Druckstatus-Sensor ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einstellungen der Filamentverwaltung",
+        "data": {
+          "name": "Name",
+          "print_status_entity": "Druckstatus-Sensor",
+          "print_weight_entity": "Druckgewicht-Sensor",
+          "finished_state": "Status für abgeschlossenen Druck",
+          "slot_count": "Anzahl der AMS-Slots",
+          "weight_attribute_prefix": "Präfix der Gewichtsattribute"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "active_rolls": {"name": "Aktive Rollen"},
+      "total_remaining": {"name": "Filament gesamt"},
+      "last_deduction": {"name": "Letzte Abbuchung"}
+    }
+  }
+}

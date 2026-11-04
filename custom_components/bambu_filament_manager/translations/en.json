@@ -1,0 +1,44 @@
+{
+  "title": "Bambu Filament Manager",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up filament manager",
+        "description": "Select the Bambu Lab sensors used to detect completed prints and per-slot filament consumption.",
+        "data": {
+          "name": "Name",
+          "print_status_entity": "Print status sensor",
+          "print_weight_entity": "Print weight sensor",
+          "finished_state": "Finished state",
+          "slot_count": "Number of AMS slots",
+          "weight_attribute_prefix": "Slot weight attribute prefix"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This print status sensor is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Filament manager settings",
+        "data": {
+          "name": "Name",
+          "print_status_entity": "Print status sensor",
+          "print_weight_entity": "Print weight sensor",
+          "finished_state": "Finished state",
+          "slot_count": "Number of AMS slots",
+          "weight_attribute_prefix": "Slot weight attribute prefix"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "active_rolls": {"name": "Active rolls"},
+      "total_remaining": {"name": "Total remaining filament"},
+      "last_deduction": {"name": "Last filament deduction"}
+    }
+  }
+}
