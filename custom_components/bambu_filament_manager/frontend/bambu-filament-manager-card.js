@@ -1,5 +1,5 @@
 const BFM_MATERIALS = [
-  "PLA", "PLA+", "PLA-S", "PETG", "PETG 2.0", "PETG-CF", "ABS", "ASA",
+  "PLA", "PLA+", "PLA+ 2.0", "PLA-S", "PETG", "PETG 2.0", "PETG-CF", "ABS", "ASA",
   "TPU", "PA", "PC", "Support"
 ];
 
@@ -206,6 +206,7 @@ class BambuFilamentManagerCard extends HTMLElement {
       return `<article class="slot" style="--roll-color:${this._esc(roll?.color_hex || "#777777")}">
         <div class="slot-top"><strong>AMS ${slot}</strong><span>${roll ? this._esc(roll.sticker) : this._t("frei", "empty")}</span></div>
         <div class="slot-meta">${roll ? `${this._esc(roll.material)} · ${this._esc(roll.color || "-")}` : this._t("Keine Rolle zugeordnet", "No roll assigned")}</div>
+        <div class="slot-weight ${roll && Number(roll.remaining_weight) < 100 ? "low" : ""}">${roll ? this._formatWeight(roll.remaining_weight) : "-"}</div>
         <select data-action="assign-slot" data-slot="${slot}">
           <option value="">${this._t("Nicht belegt", "Not assigned")}</option>
           ${this._data.rolls.map((candidate) => `<option value="${this._esc(candidate.id)}" ${candidate.id === rollId ? "selected" : ""}>${this._esc(candidate.sticker)} · ${this._esc(candidate.material)} · ${this._esc(candidate.color || "-")}</option>`).join("")}
@@ -360,6 +361,7 @@ class BambuFilamentManagerCard extends HTMLElement {
       .slot-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
       .slot-top span { padding:4px 8px; border-radius:12px; color:var(--primary-text-color); background:color-mix(in srgb, var(--roll-color) 28%, var(--secondary-background-color)); font-weight:600; }
       .slot-meta { min-height:42px; margin:24px 0 12px; color:var(--secondary-text-color); }
+      .slot-weight { margin-bottom:12px; font-size:20px; font-weight:600; font-variant-numeric:tabular-nums; }
       .slot select { width:100%; }
       .manage-grid { display:grid; grid-template-columns:minmax(260px, .8fr) minmax(320px, 1.2fr); gap:18px; align-items:start; }
       .form-panel, .editor-list { padding:18px; border:1px solid var(--divider-color); border-radius:6px; background:var(--secondary-background-color); }

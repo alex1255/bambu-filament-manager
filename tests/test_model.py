@@ -46,6 +46,17 @@ class FilamentInventoryTests(unittest.TestCase):
         self.assertIsNone(self.inventory.data["slots"]["1"])
         self.assertEqual(roll["id"], self.inventory.data["slots"]["3"])
 
+    def test_inventory_accepts_more_than_32_rolls(self) -> None:
+        rolls = [self.create_roll() for _ in range(33)]
+        self.assertEqual(33, self.inventory.summary()["active_roll_count"])
+        self.assertEqual(33, len({roll["sticker"] for roll in rolls}))
+
+    def test_pla_plus_2_material_survives_reload(self) -> None:
+        roll = self.create_roll(material="PLA+ 2.0")
+        restored = FilamentInventory(4, self.inventory.snapshot())
+        self.assertEqual("PLA+ 2.0", restored.summary()["rolls"][0]["material"])
+        self.assertEqual("SUNLU", restored.data["rolls"][roll["id"]]["manufacturer"])
+
     def test_deduction_is_applied_only_once(self) -> None:
         roll = self.create_roll(slot=2)
         first = self.inventory.deduct_print(
